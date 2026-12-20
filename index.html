@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberQuest — Guess the Number</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b1020;
+    --panel: #151d35;
+    --line: #293657;
+    --text: #f4f7ff;
+    --muted: #a6b1ce;
+    --purple: #8b7cff;
+    --cyan: #55d8e8;
+    --green: #42d6a4;
+    --red: #ff7d92;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 15% 8%, #202454 0, transparent 32%),
+        radial-gradient(circle at 90% 25%, #123b4d 0, transparent 28%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.topbar {
+    height: 76px;
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-family: 'Space Grotesk';
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--purple), #47d0de);
+    font-size: 15px;
+}
+
+.brand-mark span,
+.brand-name span {
+    color: var(--cyan);
+}
+
+.top-status {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    color: #b8c5e3;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 7px;
+    box-shadow: 0 0 12px var(--green);
+}
+
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px 65px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 30px;
+    padding: 28px 0 48px;
+}
+
+.eyebrow, .kicker {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font: 700 clamp(42px, 6vw, 67px)/1.06 'Space Grotesk';
+    letter-spacing: -2.8px;
+    margin: 17px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a89cff, #52d7e6);
+    color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-art {
+    min-height: 245px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.number-orbit {
+    width: 225px;
+    height: 225px;
+    border: 1px dashed #827cff88;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.number-box {
+    width: 145px;
+    height: 165px;
+    border: 1px solid #ffffff25;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #242d51, #11182c);
+    box-shadow: 0 24px 70px #0008;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-5deg);
+}
+
+.number-box strong {
+    font: 700 73px 'Space Grotesk';
+    color: #a99cff;
+}
+
+.number-box small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.float {
+    position: absolute;
+    background: #202c49;
+    border: 1px solid #ffffff1c;
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-size: 12px;
+    box-shadow: 0 12px 30px #0006;
+}
+
+.float.a {
+    top: 22px;
+    right: 0;
+}
+
+.float.b {
+    bottom: 19px;
+    left: 0;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin: 8px 0 19px;
+}
+
+.section-head h2 {
+    font: 700 29px 'Space Grotesk';
+    margin: 7px 0 0;
+}
+
+.step {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.3px;
+}
+
+.setup, .panel, .mode-card, .result {
+    background: linear-gradient(145deg, #17213b, #121a30);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 18px 50px #0003;
+}
+
+.setup {
+    padding: 27px;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+}
+
+.field-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.field-help {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 7px 0 16px;
+}
+
+.control, input {
+    width: 100%;
+    border: 1px solid #354466;
+    background: #0d1529;
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 11px;
+    outline: none;
+}
+
+.control:focus, input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #8b7cff20;
+}
+
+.range-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.range-row label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.range-row input {
+    margin-top: 6px;
+}
+
+.dash {
+    color: var(--muted);
+}
+
+.note {
+    font-size: 11px;
+    color: #8997b8;
+    margin-top: 10px;
+    display: block;
+}
+
+.attempts {
+    display: flex;
+    gap: 10px;
+}
+
+.attempt {
+    flex: 1;
+    background: #0e172d;
+    border: 1px solid #344263;
+    color: white;
+    border-radius: 13px;
+    padding: 13px 8px;
+    cursor: pointer;
+}
+
+.attempt strong {
+    display: block;
+    font: 700 24px 'Space Grotesk';
+}
+
+.attempt span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.attempt.active {
+    border-color: var(--purple);
+    background: #332e61;
+    box-shadow: inset 0 0 0 1px #8b7cff;
+}
+
+.tip {
+    margin-top: 15px;
+    color: #bfc9e1;
+    background: #202b46;
+    padding: 12px;
+    border-radius: 11px;
+    font-size: 12px;
+}
+
+.divider {
+    height: 1px;
+    background: #ffffff14;
+    margin: 29px 0;
+}
+
+.mode-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 15px;
+}
+
+.mode-head h3 {
+    font: 700 22px 'Space Grotesk';
+    margin: 7px 0 0;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mode-card {
+    padding: 23px;
+}
+
+.mode-icon {
+    font-size: 27px;
+}
+
+.tag {
+    float: right;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.mode-card h4 {
+    font: 700 20px 'Space Grotesk';
+    margin: 17px 0 8px;
+}
+
+.mode-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+    min-height: 42px;
+}
+
+.player-name {
+    margin: 16px 0;
+}
+
+.player-name label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.player-name input {
+    margin-top: 7px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 18px;
+    border-radius: 11px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 800;
+    text-decoration: none;
+    color: #10152c;
+    background: linear-gradient(100deg, #a99aff, #55d9e8);
+    width: 100%;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn.secondary {
+    background: linear-gradient(100deg, #55d9e8, #55d6a7);
+}
+
+.error {
+    color: #ff9cac;
+    font-size: 13px;
+    margin-top: 14px;
+    min-height: 18px;
+}
+
+.privacy {
+    text-align: center;
+    color: #8795b5;
+    font-size: 11px;
+    margin-top: 19px;
+}
+
+.game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.back {
+    color: #b6c4e3;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.pill {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    border: 1px solid #397184;
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+.game-title {
+    text-align: center;
+    margin: 20px auto 28px;
+}
+
+.game-title h1 {
+    font: 700 clamp(31px, 5vw, 46px) 'Space Grotesk';
+    margin: 8px 0;
+}
+
+.game-title h1 span {
+    color: var(--cyan);
+}
+
+.game-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    gap: 18px;
+}
+
+.panel {
+    padding: 25px;
+}
+
+.panel-title {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.range-display {
+    text-align: center;
+    border: 1px solid #38476a;
+    border-radius: 17px;
+    background: #0d162c;
+    padding: 24px;
+    margin: 15px 0 22px;
+}
+
+.range-display small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.7px;
+}
+
+.range-display strong {
+    display: block;
+    font: 700 clamp(25px, 4vw, 40px) 'Space Grotesk';
+    margin: 9px 0;
+    color: #c0b8ff;
+}
+
+.guess-row {
+    display: flex;
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.guess-row input {
+    font-size: 18px;
+}
+
+.guess-row .btn {
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.feedback {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #202b46;
+    border: 1px solid #39496d;
+    border-radius: 13px;
+    padding: 14px;
+    margin-top: 16px;
+}
+
+.feedback strong {
+    display: block;
+}
+
+.feedback p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.feedback.good {
+    border-color: #328e79;
+    background: #123c3a;
+}
+
+.feedback.bad {
+    border-color: #a94e65;
+    background: #472437;
+}
+
+.stats {
+    display: grid;
+    gap: 14px;
+}
+
+.stat {
+    background: linear-gradient(145deg, #192541, #111a30);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.stat strong {
+    display: block;
+    font: 700 40px 'Space Grotesk';
+    margin: 8px 0;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.history {
+    margin-top: 22px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guess-chip {
+    border: 1px solid #344363;
+    background: #101a30;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.result {
+    max-width: 700px;
+    margin: 28px auto 0;
+    text-align: center;
+    padding: 35px 24px;
+    border-color: #3b8d7d;
+}
+
+.result .trophy {
+    font-size: 50px;
+}
+
+.result h2 {
+    font: 700 30px 'Space Grotesk';
+    margin: 12px 0;
+}
+
+.result p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.result strong {
+    color: var(--cyan);
+}
+
+.result-actions {
+    max-width: 250px;
+    margin: 20px auto 0;
+}
+
+.waiting {
+    text-align: center;
+    padding: 25px;
+}
+
+.invite {
+    display: flex;
+    gap: 8px;
+    margin: 17px auto;
+    max-width: 580px;
+}
+
+.invite input {
+    font-size: 12px;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.player-card {
+    border: 1px solid #344363;
+    background: #0e182d;
+    border-radius: 14px;
+    padding: 15px;
+    text-align: left;
+}
+
+.player-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.player-card strong {
+    display: block;
+    margin: 7px 0;
+}
+
+.join-box {
+    max-width: 470px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.join-box h2 {
+    font: 700 26px 'Space Grotesk';
+}
+
+.join-box p {
+    color: var(--muted);
+}
+
+.join-box input {
+    margin: 13px 0;
+}
+
+.footer {
+    max-width: 1120px;
+    margin: auto;
+    padding: 20px 24px 28px;
+    border-top: 1px solid #ffffff12;
+    color: #8390ad;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media(max-width:760px) {
+    main {
+        padding: 22px 16px 45px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 25px 0 35px;
+    }
+
+    .hero-art {
+        min-height: 200px;
+    }
+
+    .settings, .mode-grid, .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .setup {
+        padding: 19px;
+    }
+
+    .mode-card {
+        padding: 19px;
+    }
+
+    .section-head {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .top-status {
+        font-size: 9px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .game-title {
+        margin: 12px auto 22px;
+    }
+
+    .game-top {
+        margin-bottom: 18px;
+    }
+
+    .players {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+</style>
+</head>
+
+<body data-page="{{ page }}" data-game-id="{{ game_id }}" data-room-code="{{ room_code }}">
+
+<header class="topbar">
+    <a class="brand" href="/" aria-label="NumberQuest home">
+        <span class="brand-mark">N<span>Q</span></span>
+        <span class="brand-name">Number<span>Quest</span></span>
+    </a>
+    <span class="top-status">
+        <i class="dot"></i> READY TO PLAY
+    </span>
+</header>
+
+<main>
+
+{% if page == 'home' %}
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">✦ &nbsp; A LITTLE LOGIC. A LOT OF FUN.</div>
+        <h1>Think fast.<br><span>Guess smart.</span></h1>
+        <p>
+            A secret number is waiting. Use your clues, trust your instincts,
+            and make every guess count. Play solo or challenge a friend using
+            a shareable room link.
+        </p>
+    </div>
+
+    <div class="hero-art">
+        <div class="number-orbit">
+            <div class="number-box">
+                <strong>?</strong>
+                <small>SECRET NUMBER</small>
+            </div>
+        </div>
+        <div class="float a">🎯 &nbsp;Your turn</div>
+        <div class="float b">⚡ &nbsp;One smart guess</div>
+    </div>
+</section>
+
+<div class="section-head">
+    <div>
+        <div class="kicker">MAKE IT YOUR GAME</div>
+        <h2>Choose your challenge</h2>
+    </div>
+    <span class="step">01 &nbsp; GAME SETUP</span>
+</div>
+
+<section class="setup">
+
+    <div class="settings">
+
+        <div>
+            <div class="field-title">↔ &nbsp; NUMBER RANGE</div>
+            <p class="field-help">
+                How high should the secret number go?
+            </p>
+
+            <select id="preset" class="control">
+                <option value="100">1 — 100 · Easy</option>
+                <option value="1000">1 — 1,000 · Medium</option>
+                <option value="10000">1 — 10,000 · Tricky</option>
+                <option value="1000000">1 — 10 lakh · Expert</option>
+                <option value="10000000">1 — 1 crore · Master</option>
+                <option value="custom">Custom range</option>
+            </select>
+
+            <div class="range-row">
+                <div>
+                    <label for="minimum">FROM</label>
+                    <input id="minimum" type="number"
+                           min="1" max="10000000" value="1">
+                </div>
+
+                <span class="dash">—</span>
+
+                <div>
+                    <label for="maximum">TO</label>
+                    <input id="maximum" type="number"
+                           min="2" max="10000000" value="100">
+                </div>
+            </div>
+
+            <small class="note">
+                Choose any range from 1 up to 1,00,00,000 (1 crore).
+            </small>
+        </div>
+
+        <div>
+            <div class="field-title">♧ &nbsp; NUMBER OF GUESSES</div>
+            <p class="field-help">
+                How many chances do you get?
+            </p>
+
+            <div class="attempts">
+                <button class="attempt active" data-attempt="10">
+                    <strong>10</strong>
+                    <span>Quick</span>
+                </button>
+
+                <button class="attempt" data-attempt="20">
+                    <strong>20</strong>
+                    <span>Classic</span>
+                </button>
+
+                <button class="attempt" data-attempt="30">
+                    <strong>30</strong>
+                    <span>Relaxed</span>
+                </button>
+            </div>
+
+            <div class="tip">
+                💡 &nbsp;Fewer guesses make the challenge tougher.
+                Choose wisely!
+            </div>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="mode-head">
+        <div>
+            <div class="kicker">02 / SELECT A MODE</div>
+            <h3>Who are you playing with?</h3>
+        </div>
+        <span class="step">PICK YOUR WAY TO PLAY</span>
+    </div>
+
+    <div class="mode-grid">
+
+        <article class="mode-card">
+            <span class="mode-icon">🤖</span>
+            <span class="tag">SOLO MODE</span>
+
+            <h4>Play with Computer</h4>
+
+            <p>
+                The computer chooses a secret number.
+                Guess it before your chances run out.
+            </p>
+
+            <button class="btn" id="computerStart">
+                Play solo <span>→</span>
+            </button>
+        </article>
+
+        <article class="mode-card">
+            <span class="mode-icon">👯</span>
+            <span class="tag">CHALLENGE MODE</span>
+
+            <h4>Play with Friends</h4>
+
+            <p>
+                Create a room, send the invitation link to a friend,
+                and race to guess the same secret number.
+            </p>
+
+            <div class="player-name">
+                <label for="hostName">YOUR PLAYER NAME</label>
+                <input id="hostName" maxlength="18"
+                       placeholder="Enter your name" value="Player 1">
+            </div>
+
+            <button class="btn secondary" id="createRoom">
+                Create & share room <span>↗</span>
+            </button>
+        </article>
+
+    </div>
+
+    <div class="error" id="homeError"></div>
+
+    <div class="privacy">
+        🔒 &nbsp;Private game rooms · No account needed · Free to play
+    </div>
+
+</section>
+
+{% elif page == 'computer' %}
+
+<div class="game-top">
+    <a class="back" href="/">← Back to setup</a>
+    <span class="pill">🤖 &nbsp; SOLO CHALLENGE</span>
+</div>
+
+<div class="game-title">
+    <div class="kicker">YOUR MISSION STARTS NOW</div>
+    <h1>Find the <span>secret number.</span></h1>
+    <p>The computer has picked a number. Can you crack it?</p>
+</div>
+
+<div id="computerArea" class="game-layout">
+
+    <section class="panel">
+
+        <div class="panel-title">● &nbsp; YOUR GUESS</div>
+
+        <div class="range-display">
+            <small>THE NUMBER IS BETWEEN</small>
+            <strong id="compRange">1 — 100</strong>
+        </div>
+
+        <form id="computerForm">
+            <label for="compGuess">Enter your guess</label>
+
+            <div class="guess-row">
+                <input id="compGuess" type="number"
+                       required placeholder="Your number...">
+
+                <button class="btn" type="submit">
+                    Guess →
+                </button>
+            </div>
+        </form>
+
+        <div class="feedback" id="compFeedback">
+            <span>💭</span>
+            <div>
+                <strong>Ready when you are!</strong>
+                <p>Make your first guess to get a clue.</p>
+            </div>
+        </div>
+
+        <div class="history">
+            <div class="history-head">
+                <span>YOUR GUESS HISTORY</span>
+                <span id="compCount">0 guesses</span>
+            </div>
+            <div class="history-list" id="compHistory"></div>
+        </div>
+
+    </section>
+
+    <aside class="stats">
+
+        <div class="stat">
+            <small>ATTEMPTS LEFT</small>
+            <strong id="compLeft">10</strong>
+            <p id="compUsed">0 used so far</p>
+        </div>
+
+        <div class="stat">
+            <small>HOW TO PLAY</small>
+            <p>
+                ⬆️ &nbsp;Too low? Try a <b>higher</b> number.
+                <br><br>
+                ⬇️ &nbsp;Too high? Try a <b>lower</b> number.
+                <br><br>
+                🏆 &nbsp;Find it before you run out of guesses.
+            </p>
+        </div>
+
+    </aside>
+
+</div>
+
+<section class="result" id="compResult" hidden>
+
+    <div class="trophy" id="compTrophy">🏆</div>
+
+    <div class="kicker">MISSION COMPLETE</div>
+
+    <h2 id="compResultTitle">You cracked the code!</h2>
+
+    <p id="compResultText"></p>
+
+    <div class="result-actions">
+        <a class="btn" href="/">Play again ↗</a>
+    </div>
+
+</section>
+
+{% elif page == 'room' %}
+
+<div class="game-top">
+    <a class="back" href="/">← Back to setup</a>
+    <span class="pill">👯 &nbsp; FRIEND CHALLENGE</span>
+</div>
+
+<div class="game-title">
+    <div class="kicker">ROOM CODE · {{ room_code }}</div>
+    <h1>Challenge a <span>friend.</span></h1>
+    <p>
+        Both players guess the same secret number.
+        The first correct guess wins!
+    </p>
+</div>
+
+<section class="panel" id="roomArea">
+
+    <div id="joinPanel" class="join-box">
+
+        <h2>Join this game</h2>
+
+        <p>Enter your name to join your friend's room.</p>
+
+        <input id="joinName" maxlength="18"
+               placeholder="Your player name">
+
+        <button class="btn" id="joinButton">
+            Join game →
+        </button>
+
+        <div class="error" id="joinError"></div>
+
+    </div>
+
+    <div id="waitingPanel" class="waiting" hidden>
+
+        <div style="font-size:42px">⏳</div>
+
+        <div class="kicker">WAITING FOR YOUR FRIEND</div>
+
+        <h2>Room is ready!</h2>
+
+        <p style="color:var(--muted)">
+            Send this link to your friend.
+            The game starts when they join.
+        </p>
+
+        <div class="invite">
+            <input id="inviteUrl" readonly>
+
+            <button class="btn" id="copyInvite" style="width:120px">
+                Copy link
+            </button>
+        </div>
+
+        <button class="btn secondary" id="whatsappInvite"
+                style="max-width:270px">
+            Share on WhatsApp ↗
+        </button>
+
+        <div class="error" id="roomWaitMessage"></div>
+
+    </div>
+
+    <div id="roomGame" hidden>
+
+        <div class="game-layout">
+
+            <section>
+
+                <div class="panel-title">● &nbsp; YOUR GUESS</div>
+
+                <div class="players" id="playersList"></div>
+
+                <div class="range-display">
+                    <small>THE NUMBER IS BETWEEN</small>
+                    <strong id="roomRange">1 — 100</strong>
+                </div>
+
+                <form id="roomForm">
+
+                    <label for="roomGuess">Enter your guess</label>
+
+                    <div class="guess-row">
+                        <input id="roomGuess" type="number"
+                               placeholder="Your number..." required>
+
+                        <button class="btn" type="submit">
+                            Guess →
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="feedback" id="roomFeedback">
+                    <span>💭</span>
+                    <div>
+                        <strong>Game started!</strong>
+                        <p>Try to find the secret number.</p>
+                    </div>
+                </div>
+
+                <div class="history">
+
+                    <div class="history-head">
+                        <span>YOUR GUESS HISTORY</span>
+                        <span id="roomCount">0 guesses</span>
+                    </div>
+
+                    <div class="history-list" id="roomHistory"></div>
+
+                </div>
+
+            </section>
+
+            <aside class="stats">
+
+                <div class="stat">
+                    <small>YOUR ATTEMPTS LEFT</small>
+                    <strong id="roomLeft">10</strong>
+                    <p id="roomUsed">0 used so far</p>
+                </div>
+
+                <div class="stat">
+                    <small>GAME RULES</small>
+                    <p>
+                        Both players get their own attempts.
+                        <br><br>
+                        ⬆️ Too low = go higher.
+                        <br><br>
+                        ⬇️ Too high = go lower.
+                        <br><br>
+                        🏆 First correct guess wins!
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+    <section class="result" id="roomResult" hidden>
+
+        <div class="trophy" id="roomTrophy">🏆</div>
+
+        <div class="kicker">GAME OVER</div>
+
+        <h2 id="roomResultTitle">Congratulations!</h2>
+
+        <p id="roomResultText"></p>
+
+        <div class="result-actions">
+            <a class="btn" href="/">Play again ↗</a>
+        </div>
+
+    </section>
+
+</section>
+
+{% else %}
+
+<section class="result">
+
+    <div class="trophy">😕</div>
+
+    <h2>Room not found</h2>
+
+    <p>
+        This invitation link may be incorrect
+        or the room may no longer exist.
+    </p>
+
+    <div class="result-actions">
+        <a class="btn" href="/">Back to NumberQuest</a>
+    </div>
+
+</section>
+
+{% endif %}
+
+</main>
+
+<footer class="footer">
+    <span>NUMBERQUEST</span>
+    <span>THINK SMART. HAVE FUN. ✦</span>
+</footer>
+
+<script>
+
+const PAGE = document.body.dataset.page;
+const GAME_ID = document.body.dataset.gameId;
+const ROOM_CODE = document.body.dataset.roomCode;
+
+const $ = id => document.getElementById(id);
+
+async function api(url, method = 'GET', data = null) {
+
+    const options = {
+        method,
+        headers: {}
+    };
+
+    if (data) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(url, options);
+    const result = await response.json();
+
+    if (!response.ok || result.ok === false) {
+        throw new Error(result.error || 'Something went wrong.');
+    }
+
+    return result;
+}
+
+function showFeedback(el, icon, title, message, kind = '') {
+
+    el.className = 'feedback ' + kind;
+
+    el.innerHTML = `
+        <span>${icon}</span>
+        <div>
+            <strong>${title}</strong>
+            <p>${message}</p>
+        </div>
+    `;
+}
+
+let selectedAttempts = 10;
+
+
+// ==========================================
+// HOME PAGE
+// ==========================================
+
+if (PAGE === 'home') {
+
+    const preset = $('preset');
+    const min = $('minimum');
+    const max = $('maximum');
+
+    preset.addEventListener('change', () => {
+
+        if (preset.value !== 'custom') {
+            min.value = 1;
+            max.value = preset.value;
+        }
+
+    });
+
+    min.addEventListener('input', () => {
+        preset.value = 'custom';
+    });
+
+    max.addEventListener('input', () => {
+        preset.value = 'custom';
+    });
+
+
+    // Select attempts
+
+    document.querySelectorAll('.attempt').forEach(btn => {
+
+        btn.addEventListener('click', () => {
+
+            document.querySelectorAll('.attempt').forEach(b => {
+                b.classList.remove('active');
+            });
+
+            btn.classList.add('active');
+
+            selectedAttempts = Number(btn.dataset.attempt);
+
+        });
+
+    });
+
+
+    function settings() {
+
+        return {
+            min_number: min.value,
+            max_number: max.value,
+            max_attempts: selectedAttempts
+        };
+
+    }
+
+
+    // Computer game
+
+    $('computerStart').addEventListener('click', async () => {
+
+        try {
+
+            $('homeError').textContent = '';
+
+            const r = await api(
+                '/api/computer/start',
+                'POST',
+                settings()
+            );
+
+            location.href = r.url;
+
+        } catch (e) {
+
+            $('homeError').textContent = e.message;
+
+        }
+
+    });
+
+
+    // Friends game
+
+    $('createRoom').addEventListener('click', async () => {
+
+        try {
+
+            $('homeError').textContent = '';
+
+            const r = await api(
+                '/api/rooms',
+                'POST',
+                {
+                    ...settings(),
+                    player_name: $('hostName').value
+                }
+            );
+
+            location.href = r.url;
+
+        } catch (e) {
+
+            $('homeError').textContent = e.message;
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// COMPUTER MODE
+// ==========================================
+
+if (PAGE === 'computer') {
+
+    let state = null;
+    let history = [];
+
+
+    async function load() {
+
+        state = await api(`/api/computer/${GAME_ID}/state`);
+
+        $('compRange').textContent =
+            `${state.min_number.toLocaleString('en-IN')} — ${state.max_number.toLocaleString('en-IN')}`;
+
+        $('compLeft').textContent = state.attempts_left;
+
+        $('compUsed').textContent =
+            `${state.attempts_used} used so far`;
+
+        $('compGuess').min = state.min_number;
+        $('compGuess').max = state.max_number;
+
+        if (state.status !== 'playing') {
+            finish(state.status, state.secret_number);
+        }
+
+    }
+
+
+    function renderHistory() {
+
+        $('compCount').textContent =
+            `${history.length} guesses`;
+
+        $('compHistory').innerHTML = history.map(x => `
+            <span class="guess-chip">
+                ${x.guess.toLocaleString('en-IN')} · ${x.text}
+            </span>
+        `).join('');
+
+    }
+
+
+    function finish(status, number) {
+
+        $('computerArea').hidden = true;
+        $('compResult').hidden = false;
+
+        $('compTrophy').textContent =
+            status === 'won' ? '🏆' : '💡';
+
+        $('compResultTitle').textContent =
+            status === 'won'
+                ? 'You cracked the code!'
+                : 'Good try!';
+
+        $('compResultText').innerHTML = `
+            The secret number was
+            <strong>${Number(number).toLocaleString('en-IN')}</strong>.
+
+            ${status === 'won'
+                ? 'Well played!'
+                : 'Try another round to beat your score.'}
+        `;
+
+    }
+
+
+    $('computerForm').addEventListener('submit', async e => {
+
+        e.preventDefault();
+
+        const field = $('compGuess');
+
+        try {
+
+            const r = await api(
+                `/api/computer/${GAME_ID}/guess`,
+                'POST',
+                {
+                    guess: field.value
+                }
+            );
+
+            const text =
+                r.hint === 'correct'
+                    ? 'Correct'
+                    : r.hint === 'too_low'
+                        ? 'Too low'
+                        : 'Too high';
+
+            history.unshift({
+                guess: Number(field.value),
+                text: text
+            });
+
+            renderHistory();
+
+            showFeedback(
+                $('compFeedback'),
+                r.hint === 'correct' ? '🏆' :
+                r.hint === 'too_low' ? '⬆️' : '⬇️',
+
+                r.hint === 'correct' ? 'Correct guess!' :
+                r.hint === 'too_low' ? 'Go higher!' : 'Go lower!',
+
+                r.message,
+
+                r.hint === 'correct' ? 'good' : ''
+            );
+
+            $('compLeft').textContent = r.attempts_left;
+
+            $('compUsed').textContent =
+                `${r.attempts_used} used so far`;
+
+            field.value = '';
+
+            if (r.status !== 'playing') {
+
+                finish(r.status, r.secret_number);
+
+            } else {
+
+                field.focus();
+
+            }
+
+        } catch (err) {
+
+            showFeedback(
+                $('compFeedback'),
+                '⚠️',
+                'Check your guess',
+                err.message,
+                'bad'
+            );
+
+        }
+
+    });
+
+
+    load().catch(e => {
+
+        showFeedback(
+            $('compFeedback'),
+            '⚠️',
+            'Error',
+            e.message,
+            'bad'
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// FRIENDS MODE
+// ==========================================
+
+if (PAGE === 'room') {
+
+    let latest = null;
+    let joining = false;
+
+    const roomUrl = location.href;
+
+
+    async function refresh() {
+
+        try {
+
+            latest = await api(
+                `/api/rooms/${ROOM_CODE}/state`
+            );
+
+            if (!latest.joined) {
+
+                $('joinPanel').hidden = false;
+                $('waitingPanel').hidden = true;
+                $('roomGame').hidden = true;
+
+                return;
+
+            }
+
+            $('joinPanel').hidden = true;
+
+
+            // Waiting for friend
+
+            if (latest.room_status === 'waiting') {
+
+                $('waitingPanel').hidden = false;
+                $('roomGame').hidden = true;
+
+                $('inviteUrl').value = roomUrl;
+
+                $('roomWaitMessage').textContent =
+                    'Waiting for your friend to join…';
+
+                return;
+
+            }
+
+
+            // Game started
+
+            $('waitingPanel').hidden = true;
+            $('roomGame').hidden = false;
+
+            $('roomRange').textContent =
+                `${latest.min_number.toLocaleString('en-IN')} — ${latest.max_number.toLocaleString('en-IN')}`;
+
+
+            $('playersList').innerHTML =
+                latest.players.map((p, i) => `
+
+                    <div class="player-card">
+
+                        <small>PLAYER ${i + 1}</small>
+
+                        <strong>${escapeHtml(p.name)}</strong>
+
+                        <small>
+                            ${p.status === 'out'
+                                ? 'No attempts left'
+                                : p.attempts_left + ' attempts left'}
+                        </small>
+
+                    </div>
+
+                `).join('');
+
+
+            $('roomLeft').textContent =
+                latest.my_attempts_left;
+
+            $('roomUsed').textContent =
+                `${latest.my_attempts_used} used so far`;
+
+            $('roomGuess').min = latest.min_number;
+            $('roomGuess').max = latest.max_number;
+
+
+            $('roomCount').textContent =
+                `${latest.my_guesses.length} guesses`;
+
+
+            $('roomHistory').innerHTML =
+                latest.my_guesses.map(g => `
+
+                    <span class="guess-chip">
+                        ${g.guess.toLocaleString('en-IN')} ·
+                        ${g.hint === 'too_low'
+                            ? 'Too low'
+                            : g.hint === 'too_high'
+                                ? 'Too high'
+                                : 'Correct'}
+                    </span>
+
+                `).join('');
+
+
+            // Game result
+
+            if (
+                latest.room_status === 'won' ||
+                latest.room_status === 'lost'
+            ) {
+
+                $('roomGame').hidden = true;
+                $('roomResult').hidden = false;
+
+                $('roomTrophy').textContent =
+                    latest.room_status === 'won'
+                        ? (latest.is_winner ? '🏆' : '🎯')
+                        : '🤝';
+
+                $('roomResultTitle').textContent =
+                    latest.room_status === 'won'
+                        ? (
+                            latest.is_winner
+                                ? 'You won the race!'
+                                : `${latest.winner_name} won!`
+                        )
+                        : 'No one guessed it!';
+
+                $('roomResultText').innerHTML = `
+                    The secret number was
+                    <strong>${latest.secret_number.toLocaleString('en-IN')}</strong>.
+
+                    ${latest.room_status === 'won'
+                        ? `Winner: ${escapeHtml(latest.winner_name)}.`
+                        : 'Both players used all their attempts.'}
+                `;
+
+            }
+
+        } catch (e) {
+
+            $('joinError').textContent = e.message;
+
+        }
+
+    }
+
+
+    // Escape player names safely
+
+    function escapeHtml(text) {
+
+        return String(text).replace(/[&<>"']/g, c => ({
+
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+
+        }[c]));
+
+    }
+
+
+    // Join friend's room
+
+    $('joinButton').addEventListener('click', async () => {
+
+        if (joining) return;
+
+        joining = true;
+
+        try {
+
+            await api(
+                `/api/rooms/${ROOM_CODE}/join`,
+                'POST',
+                {
+                    player_name: $('joinName').value
+                }
+            );
+
+            $('joinError').textContent = '';
+
+            await refresh();
+
+        } catch (e) {
+
+            $('joinError').textContent = e.message;
+
+        } finally {
+
+            joining = false;
+
+        }
+
+    });
+
+
+    // Copy invitation link
+
+    $('copyInvite').addEventListener('click', async () => {
+
+        try {
+
+            await navigator.clipboard.writeText(roomUrl);
+
+            $('copyInvite').textContent = 'Copied!';
+
+            setTimeout(() => {
+
+                $('copyInvite').textContent = 'Copy link';
+
+            }, 1600);
+
+        } catch (e) {
+
+            $('inviteUrl').select();
+
+            document.execCommand('copy');
+
+            $('copyInvite').textContent = 'Copied!';
+
+        }
+
+    });
+
+
+    // WhatsApp sharing
+
+    $('whatsappInvite').addEventListener('click', () => {
+
+        const text = encodeURIComponent(
+            `Join my NumberQuest game! Open this link: ${roomUrl}`
+        );
+
+        window.open(
+            `https://wa.me/?text=${text}`,
+            '_blank'
+        );
+
+    });
+
+
+    // Submit friend's guess
+
+    $('roomForm').addEventListener('submit', async e => {
+
+        e.preventDefault();
+
+        try {
+
+            const value = $('roomGuess').value;
+
+            const r = await api(
+                `/api/rooms/${ROOM_CODE}/guess`,
+                'POST',
+                {
+                    guess: value
+                }
+            );
+
+            showFeedback(
+                $('roomFeedback'),
+
+                r.hint === 'correct' ? '🏆' :
+                r.hint === 'too_low' ? '⬆️' : '⬇️',
+
+                r.hint === 'correct' ? 'Correct!' :
+                r.hint === 'too_low' ? 'Go higher!' : 'Go lower!',
+
+                r.message,
+
+                r.hint === 'correct' ? 'good' : ''
+            );
+
+            $('roomGuess').value = '';
+
+            await refresh();
+
+        } catch (e) {
+
+            showFeedback(
+                $('roomFeedback'),
+                '⚠️',
+                'Check your guess',
+                e.message,
+                'bad'
+            );
+
+        }
+
+    });
+
+
+    // Automatically refresh game status
+
+    refresh();
+
+    setInterval(refresh, 1600);
+
+}
+
+</script>
+
+</body>
+</html>
